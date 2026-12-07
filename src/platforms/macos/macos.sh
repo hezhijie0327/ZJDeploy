@@ -205,6 +205,8 @@ CleanupTempFiles() {
 }
 
 ## Process
+# Call ShowBanner (prints the startup banner before anything else runs)
+ShowBanner
 # Call InitRun (starts the run log first, before anything else logs)
 InitRun
 # Call GetSystemInformation (always runs: later steps need its globals)

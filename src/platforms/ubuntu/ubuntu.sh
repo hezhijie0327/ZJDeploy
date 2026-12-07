@@ -445,6 +445,8 @@ InstallCustomPackages() {
 }
 
 ## Process
+# Call ShowBanner (prints the startup banner before anything else runs)
+ShowBanner
 # Set DEBIAN_FRONTEND to "noninteractive"
 export DEBIAN_FRONTEND="noninteractive"
 RequireRoot

@@ -178,6 +178,8 @@ InstallCustomPackages() {
 }
 
 ## Process
+# Call ShowBanner (prints the startup banner before anything else runs)
+ShowBanner
 RequireRoot
 # Call InitRun (starts the run log first, before anything else logs)
 InitRun

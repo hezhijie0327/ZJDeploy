@@ -308,6 +308,8 @@ CancelReinstall() {
 }
 
 ## Process
+# Call ShowBanner (prints the startup banner before anything else runs)
+ShowBanner
 RequireRoot
 if [ "${REINSTALL_CANCEL:-false}" = "true" ]; then
     CancelReinstall

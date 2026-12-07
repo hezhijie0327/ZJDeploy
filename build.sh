@@ -12,6 +12,9 @@
 set -Eeuo pipefail
 cd "$(dirname "$0")" || exit 1
 
+# Single source for the banner version, injected into every dist script.
+ZJDEPLOY_VERSION="2.0.0"
+
 mkdir -p dist
 
 BuildScript() {
@@ -33,6 +36,7 @@ BuildScript() {
             '## How to get and use?'
         printf '%s\n' "$usage"
         printf 'ZJDEPLOY_STATE_ID="%s" # resume state namespace (injected by build.sh)\n' "$state_id"
+        printf 'ZJDEPLOY_VERSION="%s" # banner version (injected by build.sh)\n' "$ZJDEPLOY_VERSION"
         cat "$@"
     } > "$output"
     chmod +x "$output"

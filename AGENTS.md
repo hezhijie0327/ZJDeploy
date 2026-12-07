@@ -139,6 +139,10 @@ shellcheck --shell=bash --severity=warning dist/Ubuntu.sh
 
 There is no dry-run mode. The scripts modify the live system; test in a VM or spare machine, never on a host you care about.
 
+### Version bump
+
+`ZJDEPLOY_VERSION` at the top of `build.sh` is the single version source - it is injected into every dist script and rendered by the startup banner. To bump the version: change that one variable, run `./build.sh`, and commit the change together with the regenerated dist scripts. Banner redesigns paste the new art verbatim between the two `ZJDEPLOY_BANNER_EOF` markers in `ShowBanner` (`src/lib/core.sh`); keep the `{version}` placeholder (substituted at runtime) and leave the closing marker at column 0.
+
 ## Architecture
 
 ```text

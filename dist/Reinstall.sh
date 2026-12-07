@@ -9,6 +9,7 @@
 # curl "https://source.zhijie.online/ZJDeploy/main/dist/Reinstall.sh" | sudo bash
 # wget -qO- "https://source.zhijie.online/ZJDeploy/main/dist/Reinstall.sh" | sudo bash
 ZJDEPLOY_STATE_ID="reinstall" # resume state namespace (injected by build.sh)
+ZJDEPLOY_VERSION="2.0.0" # banner version (injected by build.sh)
 # ============================================================================
 # Configuration - shared across all platforms
 # Common knobs shared by every generated script. Platform config files add
@@ -239,6 +240,33 @@ SetGHProxyDomain() {
         done
         export GHPROXY_URL="${GHPROXY_URL}/"
     fi
+}
+
+# ShowBanner
+# Print the startup banner (ASCII logo, version, project link) to the
+# console; decorative and console-only (the run log starts at InitRun).
+# The banner body below is pasted verbatim: to update it, replace the
+# lines between the ZJDEPLOY_BANNER_EOF markers as-is - keep the
+# {version} placeholder, it is substituted with ZJDEPLOY_VERSION
+# (injected by build.sh) at runtime.
+ShowBanner() {
+    local banner
+    banner=$(cat <<'ZJDEPLOY_BANNER_EOF'
+███████╗     ██╗██████╗ ███████╗██████╗ ██╗      ██████╗ ██╗   ██╗
+╚══███╔╝     ██║██╔══██╗██╔════╝██╔══██╗██║     ██╔═══██╗╚██╗ ██╔╝
+  ███╔╝      ██║██║  ██║█████╗  ██████╔╝██║     ██║   ██║ ╚████╔╝
+ ███╔╝  ██   ██║██║  ██║██╔══╝  ██╔═══╝ ██║     ██║   ██║  ╚██╔╝
+███████╗╚█████╔╝██████╔╝███████╗██║     ███████╗╚██████╔╝   ██║   ██╗
+╚══════╝ ╚════╝ ╚═════╝ ╚══════╝╚═╝     ╚══════╝ ╚═════╝    ╚═╝   ╚═╝
+  {version}
+
+  Automated deployment scripts — multi-platform service deployment
+  and update automation.
+  https://github.com/hezhijie0327/ZJDeploy
+_____________________________________\o/_____________________________
+ZJDEPLOY_BANNER_EOF
+)
+    printf '%s\n' "${banner//\{version\}/${ZJDEPLOY_VERSION:-unknown}}"
 }
 
 ## Resume + progress
@@ -643,6 +671,8 @@ CancelReinstall() {
 }
 
 ## Process
+# Call ShowBanner (prints the startup banner before anything else runs)
+ShowBanner
 RequireRoot
 if [ "${REINSTALL_CANCEL:-false}" = "true" ]; then
     CancelReinstall

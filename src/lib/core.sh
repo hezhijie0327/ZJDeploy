@@ -160,6 +160,33 @@ SetGHProxyDomain() {
     fi
 }
 
+# ShowBanner
+# Print the startup banner (ASCII logo, version, project link) to the
+# console; decorative and console-only (the run log starts at InitRun).
+# The banner body below is pasted verbatim: to update it, replace the
+# lines between the ZJDEPLOY_BANNER_EOF markers as-is - keep the
+# {version} placeholder, it is substituted with ZJDEPLOY_VERSION
+# (injected by build.sh) at runtime.
+ShowBanner() {
+    local banner
+    banner=$(cat <<'ZJDEPLOY_BANNER_EOF'
+███████╗     ██╗██████╗ ███████╗██████╗ ██╗      ██████╗ ██╗   ██╗
+╚══███╔╝     ██║██╔══██╗██╔════╝██╔══██╗██║     ██╔═══██╗╚██╗ ██╔╝
+  ███╔╝      ██║██║  ██║█████╗  ██████╔╝██║     ██║   ██║ ╚████╔╝
+ ███╔╝  ██   ██║██║  ██║██╔══╝  ██╔═══╝ ██║     ██║   ██║  ╚██╔╝
+███████╗╚█████╔╝██████╔╝███████╗██║     ███████╗╚██████╔╝   ██║   ██╗
+╚══════╝ ╚════╝ ╚═════╝ ╚══════╝╚═╝     ╚══════╝ ╚═════╝    ╚═╝   ╚═╝
+  {version}
+
+  Automated deployment scripts — multi-platform service deployment
+  and update automation.
+  https://github.com/hezhijie0327/ZJDeploy
+_____________________________________\o/_____________________________
+ZJDEPLOY_BANNER_EOF
+)
+    printf '%s\n' "${banner//\{version\}/${ZJDEPLOY_VERSION:-unknown}}"
+}
+
 ## Resume + progress
 # Each orchestration step runs through RunStep. A step is recorded in the state
 # file only after it succeeds, so an interrupted run resumes at the first
